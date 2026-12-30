@@ -1,7 +1,11 @@
 import os
 import time
 from flask import request, g
-from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST, CollectorRegistry, multiprocess
+from prometheus_client import REGISTRY, Counter, Histogram, CollectorRegistry, multiprocess
+from prometheus_client.exposition import choose_encoder
+
+# Keep the existing scrape format independent of the client's default version.
+encode_metrics, metrics_content_type = choose_encoder("text/plain; version=0.0.4")
 
 # Define Metrics
 http_requests_total = Counter(
@@ -46,11 +50,8 @@ def init_metrics(app):
         """
         Endpoint to expose Prometheus metrics.
         """
+        registry = REGISTRY
         if "PROMETHEUS_MULTIPROC_DIR" in os.environ:
             registry = CollectorRegistry()
             multiprocess.MultiProcessCollector(registry)
-            data = generate_latest(registry)
-        else:
-            data = generate_latest()
-            
-        return data, 200, {"Content-Type": CONTENT_TYPE_LATEST}
+        return encode_metrics(registry), 200, {"Content-Type": metrics_content_type}

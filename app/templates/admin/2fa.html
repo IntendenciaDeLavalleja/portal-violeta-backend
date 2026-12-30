@@ -7,12 +7,9 @@
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { vio: { 50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95',950:'#2e1065' } } } }
-        }
-    </script>
+    {% with auth_theme=true %}
+        {% include "admin/_tailwind.html" %}
+    {% endwith %}
     <style>
         body { font-family: 'Inter', sans-serif; background: #09041a; }
         .login-card { background: linear-gradient(135deg, rgba(109,40,217,0.12) 0%, rgba(15,6,35,0.95) 50%, rgba(91,33,182,0.08) 100%); border: 1px solid rgba(139,92,246,0.25); backdrop-filter: blur(20px); }

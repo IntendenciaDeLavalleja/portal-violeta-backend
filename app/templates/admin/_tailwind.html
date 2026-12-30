@@ -1,0 +1,40 @@
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+<style type="text/tailwindcss">
+    @theme {
+        --font-sans: 'Inter', sans-serif;
+        {% if auth_theme | default(false) %}
+        --color-vio-50: #f5f3ff;
+        --color-vio-100: #ede9fe;
+        --color-vio-200: #ddd6fe;
+        --color-vio-300: #c4b5fd;
+        --color-vio-400: #a78bfa;
+        --color-vio-500: #8b5cf6;
+        --color-vio-600: #7c3aed;
+        --color-vio-700: #6d28d9;
+        --color-vio-800: #5b21b6;
+        --color-vio-900: #4c1d95;
+        --color-vio-950: #2e1065;
+        {% else %}
+        --color-vio-50: #f5f0ff;
+        --color-vio-100: #ede5ff;
+        --color-vio-200: #dac8ff;
+        --color-vio-300: #bf99ff;
+        --color-vio-400: #a066ff;
+        --color-vio-500: #8533ff;
+        --color-vio-600: #7016f0;
+        --color-vio-700: #5e0dcc;
+        --color-vio-800: #4e0da8;
+        --color-vio-900: #420f87;
+        --color-vio-950: #1e0050;
+        --color-void-50: #f5f3ff;
+        --color-void-100: #ede9fe;
+        --color-void-700: #160b36;
+        --color-void-800: #0f0721;
+        --color-void-900: #09041a;
+        {% endif %}
+    }
+
+    @layer base {
+        button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+    }
+</style>

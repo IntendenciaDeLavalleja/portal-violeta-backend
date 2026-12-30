@@ -12,43 +12,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        vio: {
-                            50:  '#f5f0ff',
-                            100: '#ede5ff',
-                            200: '#dac8ff',
-                            300: '#bf99ff',
-                            400: '#a066ff',
-                            500: '#8533ff',
-                            600: '#7016f0',
-                            700: '#5e0dcc',
-                            800: '#4e0da8',
-                            900: '#420f87',
-                            950: '#1e0050',
-                        },
-                        void: {
-                            50:  '#f5f3ff',
-                            100: '#ede9fe',
-                            700: '#160b36',
-                            800: '#0f0721',
-                            900: '#09041a',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    {% include "admin/_tailwind.html" %}
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
 
     <style>
         /* Layout body */

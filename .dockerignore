@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+.venv
+venv
+env
+ENV
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+temp_copy
+data/contact_messages.jsonl

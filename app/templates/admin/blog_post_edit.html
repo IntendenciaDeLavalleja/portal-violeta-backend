@@ -2,8 +2,8 @@
 {% block title %}{{ 'Editar' if post else 'Nueva entrada' }} · Blog{% endblock %}
 
 {% block scripts %}
-<link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
 <style>
     .ql-toolbar.ql-snow {
         border: 1px solid rgba(139, 92, 246, 0.35);
@@ -342,7 +342,9 @@ function initUploaders() {
     const coverKeyHidden = document.getElementById('cover_image_key');
     const excerptInput = document.getElementById('excerpt');
     const authorSelect = document.getElementById('blog_author_id');
+    const originalContent = hiddenContent.value;
     let quillEditor = null;
+    let contentChanged = false;
 
     function slugify(text) {
         return (text || '')
@@ -397,9 +399,20 @@ function initUploaders() {
             }
         });
 
-        if (hiddenContent.value) {
-            quillEditor.root.innerHTML = hiddenContent.value;
+        if (originalContent) {
+            const delta = quillEditor.clipboard.convert({ html: originalContent });
+            quillEditor.setContents(delta, 'silent');
         }
+        quillEditor.on('text-change', () => { contentChanged = true; });
+    }
+
+    function getContent() {
+        if (!quillEditor) return fallbackTextarea.value;
+        // Conservar el HTML anterior al editar solo metadatos. Quill 2 usa
+        // una representación interna distinta para listas y bloques de código.
+        if (!contentChanged) return originalContent;
+        // Quill exporta cada espacio como &nbsp;, lo que impide buscar frases y ajustar líneas.
+        return quillEditor.getSemanticHTML().replaceAll('&nbsp;', ' ');
     }
 
     form.addEventListener('submit', function (event) {
@@ -417,13 +430,7 @@ function initUploaders() {
             return;
         }
 
-        let htmlValue = '';
-        if (quillEditor) {
-            htmlValue = quillEditor.root.innerHTML;
-        } else {
-            htmlValue = fallbackTextarea.value;
-        }
-
+        const htmlValue = getContent();
         hiddenContent.value = htmlValue;
 
         if (!htmlToPlainText(htmlValue)) {
@@ -460,7 +467,7 @@ function initUploaders() {
     });
 
     document.getElementById('open-preview').addEventListener('click', function () {
-        const content = quillEditor ? quillEditor.root.innerHTML : fallbackTextarea.value;
+        const content = getContent();
         document.getElementById('preview-title').textContent = titleInput.value || 'Sin título';
         document.getElementById('preview-body').innerHTML = content;
         const prevCover = document.getElementById('preview-cover');
@@ -481,7 +488,13 @@ function initUploaders() {
 
     // Quill CDN loads after this script block, so defer editor init until all resources are ready.
     window.addEventListener('load', () => {
-        try { setupRichEditor(); } catch(e) { console.warn('setupRichEditor:', e); }
+        try {
+            setupRichEditor();
+        } catch (e) {
+            quillEditor = null;
+            fallbackWrapper.classList.remove('hidden');
+            console.warn('setupRichEditor:', e);
+        }
         try { initUploaders(); } catch(e) { console.warn('initUploaders:', e); }
     });
 </script>
